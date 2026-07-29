@@ -170,6 +170,7 @@ PYBIND11_MODULE(bereshitCore, m) {
     .def_readonly("transform", &GameObject::transform)
     .def("deep_copy",&GameObject::DeepCopy,py::return_value_policy::reference_internal)
     .def("findTheCenterOfMass", &GameObject::FindTheCenterOfMass)
+    .def_property_readonly("components",static_cast<const std::vector<Component*>& (GameObject::*)() const>(&GameObject::GetComponents),py::return_value_policy::reference_internal)
     .def("get_all_children_physics",py::overload_cast<>(&GameObject::GetAllChildrenPhysics, py::const_))
     .def("search_by_name", &GameObject::SearchByName)
     .def("add_child",&GameObject::AddChild, py::keep_alive<1, 2>())
@@ -183,8 +184,8 @@ PYBIND11_MODULE(bereshitCore, m) {
         }
 
         return comp;
-    })
-    .def_property_readonly("components", &GameObject::GetComponents);
+    });
+
 
     py::class_<World>(m, "World")
     .def_readwrite("tick", &World::tick)
@@ -266,9 +267,7 @@ PYBIND11_MODULE(bereshitCore, m) {
     py::class_<BoxCollider, Collider, std::shared_ptr<BoxCollider>>(m, "BoxCollider")
     .def(py::init<bool>(), py::arg("is_trigger") = false);
     py::class_<Joint, Component, std::shared_ptr<Joint>>(m, "Joint")
-    .def("cast_anchor", &Joint::CastAnchor)
-    .def_property_readonly("other", &Joint::GetOther)
-
+    .def("cast_anchor", py::overload_cast<>(&Joint::CastAnchor))
     .def(
     py::init<
         GameObject*,
