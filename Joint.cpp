@@ -258,13 +258,9 @@ Joint::Joint(GameObject* bodyB, Vector3* anchor, double beta): bodyB(bodyB), wor
 
 }
 
-GameObject* Joint::GetOther() {
-    return bodyB;
-}
 
 
 void Joint::attach(GameObject &obj) {
-    SetName("Joint");
     bodyA = &obj;
     rbA = bodyA->GetComponent<Rigidbody>();
     rbB = bodyB->GetComponent<Rigidbody>();

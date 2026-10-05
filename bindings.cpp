@@ -169,7 +169,7 @@ PYBIND11_MODULE(bereshitCore, m) {
     .def("set_default", &GameObject::SetDefault)
     .def_readwrite("Cache", &GameObject::cache)
     .def_readonly("transform", &GameObject::transform)
-    .def("deep_copy",&GameObject::DeepCopy,py::return_value_policy::reference_internal)
+    .def("deep_copy", &GameObject::DeepCopy)
     .def("findTheCenterOfMass", &GameObject::FindTheCenterOfMass)
     .def_property_readonly("components",static_cast<const std::vector<Component*>& (GameObject::*)() const>(&GameObject::GetComponents),py::return_value_policy::reference_internal)
     .def("get_all_children_physics",py::overload_cast<>(&GameObject::GetAllChildrenPhysics, py::const_))
