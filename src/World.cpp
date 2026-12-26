@@ -12,25 +12,26 @@
 #include "Joint.h"
 
 void World::ApplyGravityToAll(const Vector3 &gravity) {
-    for (Rigidbody* rigidbody : GetAllRigidbodys()) {
+    for (Rigidbody *rigidbody: GetAllRigidbodys()) {
         rigidbody->ApplyGravity(gravity);
     }
 }
 
 void World::IntegrateAll(double dt) {
-    for (Rigidbody* rigidbody : GetAllRigidbodys()) {
+    for (Rigidbody *rigidbody: GetAllRigidbodys()) {
         rigidbody->integrate(dt);
     }
 }
 
 void World::GetAllChildren(std::vector<GameObject *> &result) {
-    for (GameObject* child : children) {
+    for (GameObject *child: children) {
         result.push_back(child);
         child->GetAllChildren(result);
     }
 }
+
 void World::GetAllChildrenPhysics(std::vector<GameObject *> &result) {
-    for (GameObject* child : children) {
+    for (GameObject *child: children) {
         if (child->GetComponent<Rigidbody>() && child->GetComponent<Collider>()) {
             result.push_back(child);
         }
@@ -39,22 +40,22 @@ void World::GetAllChildrenPhysics(std::vector<GameObject *> &result) {
     }
 }
 
-void World::GetAllColliders(std::vector<Collider*> &result) {
-    for (GameObject* child : GetAllChildrenPhysics()) {
-            result.push_back(child->GetComponent<Collider>());
+void World::GetAllColliders(std::vector<Collider *> &result) {
+    for (GameObject *child: GetAllChildrenPhysics()) {
+        result.push_back(child->GetComponent<Collider>());
     }
 }
 
 void World::GetAllRigidbodys(std::vector<Rigidbody *> &result) {
-    for (GameObject* child : GetAllChildrenPhysics()) {
+    for (GameObject *child: GetAllChildrenPhysics()) {
         result.push_back(child->GetComponent<Rigidbody>());
     }
 }
 
-void World::GetAllJoints(std::vector<Joint*> &result) {
-    for (GameObject* child : GetAllChildrenPhysics()) {
+void World::GetAllJoints(std::vector<Joint *> &result) {
+    for (GameObject *child: GetAllChildrenPhysics()) {
         auto joints = child->GetComponents<Joint>();
-        for (auto* joint : joints) {
+        for (auto *joint: joints) {
             result.push_back(joint);
         }
     }
@@ -82,7 +83,6 @@ void World::SetCacheRigidbodys() {
     cacheRigidbodys.clear();
     GetAllRigidbodys(cacheRigidbodys);
     CollidersDirty = false;
-
 }
 
 void World::SetCacheJoints() {
@@ -100,22 +100,20 @@ void World::SetCache() {
 }
 
 
-
-
-
-World::World(bool *running_flag, std::vector<GameObject *> children, GameObject* gizmos, Vector3 gravity,
-             double tick, double speed, int physics_epochs) : gravity(gravity), tick(tick), physics_epochs(physics_epochs), speed(speed), gizmos(gizmos), children(children) {
-
-    this->gizmos = (new GameObject(Vector3(100000,100000,10000),Vector3(),Vector3(0.1,0.1,0.1)));
+World::World(bool *running_flag, std::vector<GameObject *> children, GameObject *gizmos, Vector3 gravity,
+             double tick, double speed, int physics_epochs) : gravity(gravity), tick(tick),
+                                                              physics_epochs(physics_epochs), speed(speed),
+                                                              gizmos(gizmos), children(children) {
+    this->gizmos = (new GameObject(Vector3(100000, 100000, 10000), Vector3(), Vector3(0.1, 0.1, 0.1)));
 
     for (int i = 0; i < 100; i++) {
         this->gizmos->GetChildren().push_back(new GameObject(
-    Vector3(100000,100000,10000),
-    Vector3(),
-    Vector3(0.1,0.1,0.1)));
-        }
+            Vector3(100000, 100000, 10000),
+            Vector3(),
+            Vector3(0.1, 0.1, 0.1)));
+    }
     SetCache();
-    for (auto child : getAllChildren()) {
+    for (auto child: getAllChildren()) {
         child->setWorld(this);
     }
 }
@@ -129,19 +127,19 @@ void World::AddChild(GameObject *child) {
     child->GetAllChildrenColliders(cacheColliders);
     child->GetAllChildrenJoints(cacheJoints);
 
-    Rigidbody* rigidbody = child->GetComponent<Rigidbody>();
+    Rigidbody *rigidbody = child->GetComponent<Rigidbody>();
     if (rigidbody != nullptr) {
         cachePhysicsChildren.push_back(child);
     }
 
-    Collider* collider = child->GetComponent<Collider>();
+    Collider *collider = child->GetComponent<Collider>();
     if (collider != nullptr) {
         cacheColliders.push_back(collider);
     }
 
     auto joints = child->GetComponents<Joint>();
     if (!joints.empty()) {
-        for (auto* joint : joints) {
+        for (auto *joint: joints) {
             cacheJoints.push_back(joint);
         }
     }
@@ -153,26 +151,28 @@ void World::AddChild(GameObject *child) {
 
 void World::SetChildWorld(GameObject *object) {
     object->setWorld(this);
-    for (auto child : object->GetAllChildren()) {
+    for (auto child: object->GetAllChildren()) {
         child->setWorld(this);
     }
 }
 
-std::vector<GameObject*>& World::getAllChildren(){
+std::vector<GameObject *> &World::getAllChildren() {
     return cacheAllChildren;
 }
-std::vector<GameObject *>& World::GetAllChildrenPhysics(){
+
+std::vector<GameObject *> &World::GetAllChildrenPhysics() {
     return cachePhysicsChildren;
 }
 
-std::vector<Collider*>& World::GetAllColliders() {
+std::vector<Collider *> &World::GetAllColliders() {
     return cacheColliders;
 }
 
-std::vector<Rigidbody *> & World::GetAllRigidbodys() {
+std::vector<Rigidbody *> &World::GetAllRigidbodys() {
     return cacheRigidbodys;
 }
-std::vector<Joint*> & World::GetAllJoints() {
+
+std::vector<Joint *> &World::GetAllJoints() {
     return cacheJoints;
 }
 
@@ -180,10 +180,10 @@ std::vector<GameObject *> World::getGizmos() const {
     return gizmos->GetChildren();
 }
 
-std::vector<GameObject*> World::search_by_component(std::string name) const {
-    std::vector<GameObject*> results;
+std::vector<GameObject *> World::search_by_component(std::string name) const {
+    std::vector<GameObject *> results;
 
-    for (GameObject* child : children) {
+    for (GameObject *child: children) {
         auto child_results = child->SearchByComponent(name);
         results.insert(results.end(),
                        child_results.begin(),
@@ -194,14 +194,18 @@ std::vector<GameObject*> World::search_by_component(std::string name) const {
 }
 
 void World::SolveCollections(const std::vector<Contact> &contacts, double dt) {
-    for (const auto& contact : contacts) {
-        Rigidbody::SolveImpulse(contact.rb1, contact.rb2, contact.contact_point, contact.normal, contact.penetration, dt);
+    for (const auto &contact: contacts) {
+        if (contact.collider1.GetIsTrigger() || contact.collider2.GetIsTrigger()) {
+            continue;
+        }
+        Rigidbody::SolveImpulse(contact.rb1, contact.rb2, contact.contact_point, contact.normal,
+                                contact.penetration, dt);
         // Rigidbody::SolveFrictionImpulse(contact.rb1, contact.rb2, contact.contact_point, contact.normal, dt);
     }
 }
 
-void World::SolveJoints(const std::vector<Joint*>& joints, double dt) {
-    for (auto& joint : joints) {
+void World::SolveJoints(const std::vector<Joint *> &joints, double dt) {
+    for (auto &joint: joints) {
         joint->Solve(dt);
     }
 }
@@ -209,25 +213,22 @@ void World::SolveJoints(const std::vector<Joint*>& joints, double dt) {
 
 void World::Start() {
     auto children = getAllChildren();
-    for (const GameObject* child : children) {
-        for (auto& component : child->GetComponents()) {
+    for (const GameObject *child: children) {
+        for (auto &component: child->GetComponents()) {
             component->Start();
         }
     }
 }
 
 
-
 void World::CallChildrenUpdate(const std::vector<GameObject *> &list, double dt, void (Component::*func)(double)) {
-    for (const auto& child : list) {
-        for (auto component : child->GetComponents()) {
+    for (const auto &child: list) {
+        for (auto component: child->GetComponents()) {
             try {
                 (component->*func)(dt);
-            }
-            catch (const std::exception& e) {
+            } catch (const std::exception &e) {
                 std::cerr << "Error in component Update: " << component->GetName() << ": " << e.what() << std::endl;
-            }
-            catch (...) {
+            } catch (...) {
                 std::cerr << "Unknown error in component Update" << std::endl;
             }
         }
@@ -235,33 +236,31 @@ void World::CallChildrenUpdate(const std::vector<GameObject *> &list, double dt,
 }
 
 
-std::vector<Contact> World::SolveCollectionsFirstIteration(const std::vector<Collider*>& colliders, double dt) const {
+std::vector<Contact> World::SolveCollectionsFirstIteration(const std::vector<Collider *> &colliders, double dt) const {
     std::vector<Contact> contacts;
 
     auto candidate_pairs = Collider::SweepAndPrune(colliders);
 
-    for (const auto& [Collider1, Collider2] : candidate_pairs) {
-        auto rb1 = Collider1->GetParent()->GetComponent<Rigidbody>();
-        auto rb2 = Collider2->GetParent()->GetComponent<Rigidbody>();
+    for (const auto &[collider1, collider2]: candidate_pairs) {
+        auto rb1 = collider1->GetParent()->GetComponent<Rigidbody>();
+        auto rb2 = collider2->GetParent()->GetComponent<Rigidbody>();
 
-         if (rb1->IsKinematic() && rb2->IsKinematic()) {
-             continue;
-         }
-        auto result = Collider1->CheckCollision(Collider2);
+        if (rb1->IsKinematic() && rb2->IsKinematic()) {
+            continue;
+        }
+        auto result = collider1->CheckCollision(collider2);
 
-        if (result.contact_points.empty()){
+        if (result.contact_points.empty()) {
             continue;
         }
         Vector3 normal = result.normal;
         for (size_t i = 0; i < result.contact_points.size(); ++i) {
-            const Vector3& contact_point = result.contact_points[i];
+            const Vector3 &contact_point = result.contact_points[i];
             double depth = result.depth[i];
 
             // Rigidbody::SolveFrictionImpulse(*rb1, *rb2, contact_point, normal, dt);
-            contacts.push_back({*rb1, *rb2, normal, depth, contact_point});
+            contacts.push_back({*rb1, *rb2, *collider1, *collider2, normal, depth, contact_point});
         }
-
-        
     }
 
     return contacts;
@@ -272,14 +271,14 @@ void World::Update(bool updateComponen) {
     if (updateComponen) {
         CallChildrenUpdate(getAllChildren(), tick, &Component::Update);
     }
-    const auto& PhysicsChildren = GetAllChildrenPhysics();
+    const auto &PhysicsChildren = GetAllChildrenPhysics();
     CallChildrenUpdate(PhysicsChildren, tick, &Component::PhysicsUpdate);
 
     ApplyGravityToAll(gravity);
 
     auto collections = SolveCollectionsFirstIteration(GetAllColliders(), tick);
 
-    for (int i =0; i < physics_epochs + 1; i++) {
+    for (int i = 0; i < physics_epochs + 1; i++) {
         SolveCollections(collections, tick);
         SolveJoints(GetAllJoints(), tick);
     }
@@ -288,8 +287,7 @@ void World::Update(bool updateComponen) {
 }
 
 
-
-void World::SetGizmos(const std::vector<Contact>& contacts) {
+void World::SetGizmos(const std::vector<Contact> &contacts) {
     auto gizmoObjects = gizmos->GetAllChildren();
 
     auto gizmoIt = gizmoObjects.begin();
@@ -301,9 +299,3 @@ void World::SetGizmos(const std::vector<Contact>& contacts) {
         ++contactIt;
     }
 }
-
-
-
-
-
-
