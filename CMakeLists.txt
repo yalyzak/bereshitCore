@@ -17,6 +17,10 @@ if(BUILD_PYTHON)
             bindings.cpp
             ${SOURCES}
     )
+    set_target_properties(bereshitCore PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}"
+    )
 else()
     add_executable(bereshitCore
             main.cpp
