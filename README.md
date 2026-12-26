@@ -22,6 +22,7 @@ From inside the `bereshit` directory, run:
 
 ```bash
 git clone https://github.com/yalyzak/bereshitCore.git
+cd bereshitCore
 ```
 
 Your directory structure should now look like this:
@@ -42,6 +43,14 @@ python -m pip install -r bereshitCore/requirements.txt
 ```
 
 It is recommended to use a Python virtual environment before installing the dependencies.
+
+From the root of the `bereshit` repository, compile bereshitCore:
+
+### 4. compile with cmake
+
+```bash
+for /f "delims=" %i in ('python -m pybind11 --cmakedir') do cmake -S bereshitCore -B bereshitCore/build_python -DBUILD_PYTHON=ON "-Dpybind11_DIR=%i" && cmake --build bereshitCore/build_python --config Release
+```
 
 ## Repositories
 
