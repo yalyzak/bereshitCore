@@ -2,7 +2,7 @@
 // Created by yaly on 23/07/2026.
 //
 
-#include "Vector2.h"
+#include "../include/Vector2.h"
 
 
 Vector2::Vector2() : x(0), y(0) {}

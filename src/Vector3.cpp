@@ -2,7 +2,7 @@
 // Created by yaly on 29/06/2026.
 //
 
-#include "Vector3.h"
+#include "../include/Vector3.h"
 #include <sstream>
 #include <iomanip>
 #include <cmath>

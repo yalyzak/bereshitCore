@@ -3,13 +3,13 @@
 //
 
 #include "ServoController.h"
-#include "../../GameObject.h"
+#include "../../include/GameObject.h"
 
 
 
 
 ServoController::ServoController(GameObject *mount, HingeJoint *joint, double maxRotation, double minRotation,
-    double inputSpeed, double maxSpeed, double maxTorque) : mount(mount), joint(joint), rigidbody(nullptr),
+                                 double inputSpeed, double maxSpeed, double maxTorque) : mount(mount), joint(joint), rigidbody(nullptr),
                                                             maxRotation(maxRotation),
                                                             minRotation(minRotation),
                                                             inputSpeed(inputSpeed), maxSpeed(maxSpeed),

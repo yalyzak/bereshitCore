@@ -1,12 +1,12 @@
 //
 // Created by yaly on 27/07/2026.
 //
-#include "../../../BoxCollider.h"
+#include "../../../include/BoxCollider.h"
 #include "../../../GameObject.h"
 #include "../../../Vector3.h"
-#include "../../../Rigidbody.h"
-#include "../../../World.h"
-#include "../../../FixedJoint.h"
+#include "../../../include/Rigidbody.h"
+#include "../../../include/World.h"
+#include "../../../include/FixedJoint.h"
 #include "../../../addons//essentials/Servo.h"
 
 namespace TestFixedJoint {

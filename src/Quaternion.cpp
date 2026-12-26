@@ -1,5 +1,5 @@
-#include "Quaternion.h"
-#include "Cache.h"
+#include "../include/Quaternion.h"
+#include "../include/Cache.h"
 #include <numbers>
 
 constexpr double RadToDeg(double rad) {

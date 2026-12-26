@@ -2,9 +2,9 @@
 // Created by yaly on 20/07/2026.
 //
 
-#include "Physics.h"
-#include "Collider.h"
-#include "World.h"
+#include "../include/Physics.h"
+#include "../include/Collider.h"
+#include "../include/World.h"
 
 RayCastHit Physics::RayCast(const Vector3 &origin, const Vector3 &direction, const Collider *layerMask, float maxDistance) {
         RayCastHit hit;

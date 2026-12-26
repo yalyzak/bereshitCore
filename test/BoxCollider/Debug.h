@@ -5,7 +5,7 @@
 #ifndef BERESHITCORE_DEBUG_H
 #define BERESHITCORE_DEBUG_H
 
-#include "../../Component.h"
+#include "../../include/Component.h"
 #include <iostream>
 class Debug : public Component {
 public:

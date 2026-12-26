@@ -5,7 +5,7 @@
 #include "Servo.h"
 #include "ServoController.h"
 
-#include "../../GameObject.h"
+#include "../../include/GameObject.h"
 #include "../../HingeJoint.h"
 
 Servo::Servo(GameObject *mount, Vector3 axis, double maxRotation, double minRotation, double speed, double maxSpeed,

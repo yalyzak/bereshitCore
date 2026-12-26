@@ -12,7 +12,7 @@
 #include "Transform.h"
 #include "Cache.h"
 #include "Rigidbody.h"
-#include "BoxCollider.h"
+#include "include/BoxCollider.h"
 #include "Collider.h"
 #include "Joint.h"
 #include "FixedJoint.h"

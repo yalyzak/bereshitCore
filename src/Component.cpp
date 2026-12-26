@@ -3,7 +3,7 @@
 //
 #include <typeinfo>
 #include <iostream>
-#include "Component.h"
+#include "../include/Component.h"
 
 void Component::OnConstructed() {
 }

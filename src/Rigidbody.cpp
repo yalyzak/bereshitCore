@@ -4,9 +4,9 @@
 
 #include "Rigidbody.h"
 #include <cmath>
-#include "GameObject.h"
+#include "../include/GameObject.h"
 #include "World.h"
-#include "Vector3.h"
+#include "../include/Vector3.h"
 
 
 double Rigidbody::GetFrictionCoefficient(const Rigidbody& rb1, const Rigidbody& rb2) {

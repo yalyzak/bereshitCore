@@ -2,12 +2,12 @@
 // Created by yaly on 29/06/2026.
 //
 
-#include "Transform.h"
+#include "../include/Transform.h"
 
 #include <algorithm>
 #include <iostream>
 
-#include "GameObject.h"
+#include "../include/GameObject.h"
 
 Vector3 Transform::GetLocalPosition() {
     if (parentTransform == nullptr) {

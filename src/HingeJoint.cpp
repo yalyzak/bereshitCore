@@ -2,10 +2,10 @@
 // Created by yaly on 23/07/2026.
 //
 
-#include "HingeJoint.h"
+#include "../include/HingeJoint.h"
 
 #include "Rigidbody.h"
-#include "World.h"
+#include "../include/World.h"
 
 Vector3 HingeJoint::GetWorldAxis() {
     return transformB->quaternion.RotateConjugated(axisLocal).normalized();

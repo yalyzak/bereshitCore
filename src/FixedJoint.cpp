@@ -2,9 +2,9 @@
 // Created by User on 20/07/2026.
 //
 
-#include "FixedJoint.h"
+#include "../include/FixedJoint.h"
 
-#include "Rigidbody.h"
+#include "../include/Rigidbody.h"
 
 
 

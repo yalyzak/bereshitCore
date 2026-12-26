@@ -1,11 +1,11 @@
 //
 // Created by User on 17/09/2026.
 //
-#include "../../BoxCollider.h"
-#include "../../GameObject.h"
-#include "../../Vector3.h"
-#include "../../Rigidbody.h"
-#include "../../World.h"
+#include "BoxCollider.h"
+#include "GameObject.h"
+#include "Vector3.h"
+#include "Rigidbody.h"
+#include "World.h"
 namespace Friction {
     void Main() {
         GameObject floor(Vector3(0,-1,0), Vector3(), Vector3(100,1,100));

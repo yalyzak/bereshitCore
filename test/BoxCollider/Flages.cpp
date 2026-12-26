@@ -1,9 +1,9 @@
 //
 // Created by User on 25/07/2026.
 //
-#include "../../BoxCollider.h"
-#include "../../GameObject.h"
-#include "../../Vector3.h"
+#include "../../include/BoxCollider.h"
+#include "../../include/GameObject.h"
+#include "../../include/Vector3.h"
 #include "../../Rigidbody.h"
 #include "../../World.h"
 #include "Debug.h"

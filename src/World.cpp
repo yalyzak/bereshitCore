@@ -5,10 +5,10 @@
 #include <iostream>
 #include <exception>
 
-#include "World.h"
-#include "GameObject.h"
+#include "../include/World.h"
+#include "../include/GameObject.h"
 #include "Rigidbody.h"
-#include "Collider.h"
+#include "../include/Collider.h"
 #include "Joint.h"
 
 void World::ApplyGravityToAll(const Vector3 &gravity) {

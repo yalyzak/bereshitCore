@@ -2,10 +2,10 @@
 // Created by yaly on 29/06/2026.
 //
 
-#include "GameObject.h"
-#include "Collider.h"
-#include "Transform.h"
-#include "World.h"
+#include "../include/GameObject.h"
+#include "../include/Collider.h"
+#include "../include/Transform.h"
+#include "../include/World.h"
 
 
 GameObject::GameObject(Vector3 position, Vector3 rotation, Vector3 scale,

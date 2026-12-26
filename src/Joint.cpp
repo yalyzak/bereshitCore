@@ -3,7 +3,7 @@
 //
 
 #include "Joint.h"
-#include "GameObject.h"
+#include "../include/GameObject.h"
 #include "Rigidbody.h"
 #include "Physics.h"
 #include <stdexcept>

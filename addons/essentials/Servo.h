@@ -5,7 +5,7 @@
 #ifndef BERESHITCORE_SERVO_H
 #define BERESHITCORE_SERVO_H
 
-#include "../../Component.h"
+#include "../../include/Component.h"
 
 class Servo : public Component{
     private:

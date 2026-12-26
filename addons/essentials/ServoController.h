@@ -5,8 +5,8 @@
 #ifndef BERESHITCORE_SERVOCONTROLLER_H
 #define BERESHITCORE_SERVOCONTROLLER_H
 
-#include "../../Component.h"
-#include "../../HingeJoint.h"
+#include "../../include/Component.h"
+#include "../../include/HingeJoint.h"
 class GameObject;
 
 class ServoController : public Component {
