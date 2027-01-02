@@ -136,7 +136,6 @@ std::optional<std::tuple<double, Vector3, Vector3, Vector3, double>> Rigidbody::
     }
 
     double restitution = FindRestitution(rb1, rb2, v_norm);
-    std::cout << restitution << std::endl;
     double kLinear =  (rb1.isKinematic ? 0.0 : rb1.invMass) + (rb2.isKinematic ? 0.0 : rb2.invMass);
     double kAngular = normal.dot(term1 + term2);
     double inverseMass = kLinear + kAngular;
